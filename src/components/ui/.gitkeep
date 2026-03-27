@@ -1,0 +1,2 @@
+// placeholder — shared component lib (shadcn Utils)
+export { cn } from '@/lib/utils';

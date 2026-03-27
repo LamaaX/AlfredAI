@@ -1,0 +1,502 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RUE+ — GLOBAL CSS
+   Design System: Deep Navy × Electric Purple × Teal
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ─── CSS Design Tokens (HSL values) ───────────────────────────────────────── */
+@layer base {
+  :root {
+    /* ── Light mode (fallback — app is dark by default) ──────────────────── */
+    --background:         222 47% 11%;   /* navy-900 */
+    --foreground:         210 40% 96%;
+
+    --card:               225 45% 14%;
+    --card-foreground:    210 40% 96%;
+
+    --popover:            225 45% 12%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary:            270 100% 50%; /* electric purple #7C00FF */
+    --primary-foreground: 0   0%   100%;
+
+    --secondary:          182 100% 35%; /* teal #00B4B4 */
+    --secondary-foreground: 0 0%   100%;
+
+    --muted:              225 30% 20%;
+    --muted-foreground:   220 20% 60%;
+
+    --accent:             182 100% 40%;
+    --accent-foreground:  0   0%   100%;
+
+    --destructive:        0   84%  55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border:             225 30% 22%;
+    --input:              225 35% 18%;
+    --ring:               270 100% 60%;
+
+    /* ── Chart palette ───────────────────────────────────────────────────── */
+    --chart-1:  270 100% 50%;   /* purple   */
+    --chart-2:  182 100% 38%;   /* teal     */
+    --chart-3:  200  90% 55%;   /* sky      */
+    --chart-4:  320  80% 55%;   /* pink     */
+    --chart-5:  45  100% 55%;   /* amber    */
+
+    /* ── Shape ───────────────────────────────────────────────────────────── */
+    --radius: 0.625rem;
+
+    /* ── Font stacks ─────────────────────────────────────────────────────── */
+    --font-sans:    'Inter', system-ui, sans-serif;
+    --font-display: 'Outfit', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+
+    /* ── Glow colours ────────────────────────────────────────────────────── */
+    --glow-purple:  rgba(124, 0,   255, 0.45);
+    --glow-teal:    rgba(0,   180, 180, 0.40);
+    --glow-purple-subtle: rgba(124, 0, 255, 0.18);
+    --glow-teal-subtle:   rgba(0,  180, 180, 0.15);
+
+    /* ── Glass surface ───────────────────────────────────────────────────── */
+    --glass-bg:     rgba(13, 18, 37, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.07);
+
+    /* ── Gradient stops ──────────────────────────────────────────────────── */
+    --gradient-purple-teal: linear-gradient(135deg, #7c00ff 0%, #00b4b4 100%);
+    --gradient-navy-deep:   linear-gradient(180deg, #080c1a 0%, #04050f 100%);
+    --gradient-card:        linear-gradient(145deg, rgba(23,33,61,0.9) 0%, rgba(13,18,37,0.9) 100%);
+  }
+
+  /* ── Dark mode — identical to root since the app is dark-first ─────────── */
+  .dark {
+    --background:         222 47% 5%;
+    --foreground:         210 40% 98%;
+
+    --card:               225 45% 8%;
+    --card-foreground:    210 40% 98%;
+
+    --popover:            225 45% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary:            270 100% 55%;
+    --primary-foreground: 0   0%   100%;
+
+    --secondary:          182 100% 38%;
+    --secondary-foreground: 0 0%   100%;
+
+    --muted:              225 30% 14%;
+    --muted-foreground:   220 20% 55%;
+
+    --accent:             182 100% 42%;
+    --accent-foreground:  0   0%   100%;
+
+    --destructive:        0   72%  48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border:             225 30% 16%;
+    --input:              225 35% 12%;
+    --ring:               270 100% 62%;
+  }
+}
+
+/* ─── Base Reset & Global Styles ────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply antialiased;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overflow-x: hidden;
+
+    /* Subtle noise texture overlay */
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124, 0, 255, 0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 40% at 100% 80%, rgba(0, 180, 180, 0.10) 0%, transparent 60%);
+  }
+
+  /* ── Typography defaults ─────────────────────────────────────────────────── */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight;
+  }
+
+  h1 { @apply text-4xl font-extrabold md:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl font-bold md:text-4xl; }
+  h3 { @apply text-2xl font-semibold; }
+  h4 { @apply text-xl font-semibold; }
+  h5 { @apply text-lg font-medium; }
+  h6 { @apply text-base font-medium; }
+
+  p  { @apply leading-relaxed; }
+
+  code, pre {
+    font-family: var(--font-mono);
+  }
+
+  /* ── Focus ring ──────────────────────────────────────────────────────────── */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* ── Selection ───────────────────────────────────────────────────────────── */
+  ::selection {
+    background: rgba(124, 0, 255, 0.35);
+    color: #fff;
+  }
+
+  /* ── Scrollbar (webkit) ──────────────────────────────────────────────────── */
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+/* ─── Component Utilities ───────────────────────────────────────────────────── */
+@layer components {
+
+  /* Glass card */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    @apply shadow-glass;
+  }
+
+  /* Neon text gradients */
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #9933ff 0%, #cc66ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-teal {
+    background: linear-gradient(135deg, #00cccc 0%, #66e5e5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-primary {
+    background: var(--gradient-purple-teal);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gradient border via pseudo-element */
+  .border-gradient {
+    position: relative;
+  }
+  .border-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gradient-purple-teal);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Glow effects */
+  .glow-purple { box-shadow: 0 0 16px 4px var(--glow-purple); }
+  .glow-teal   { box-shadow: 0 0 16px 4px var(--glow-teal); }
+  .glow-purple-sm { box-shadow: 0 0 8px 2px var(--glow-purple-subtle); }
+  .glow-teal-sm   { box-shadow: 0 0 8px 2px var(--glow-teal-subtle); }
+
+  /* Shimmer loading skeleton */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+    background: hsl(var(--muted));
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent    0%,
+      rgba(255,255,255,0.06) 50%,
+      transparent   100%
+    );
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  /* Animated grid background */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(124, 0, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 0, 255, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Dot mesh background */
+  .bg-dot-mesh {
+    background-image: radial-gradient(
+      rgba(124, 0, 255, 0.15) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+
+  /* Agent node pill (for React Flow) */
+  .agent-node {
+    @apply glass rounded-xl px-4 py-3 glow-purple-sm;
+    min-width: 180px;
+  }
+}
+
+/* ─── Graph Animations ──────────────────────────────────────────────────────── */
+
+/* SVG edge "draw-in" — stroke-dashoffset trick */
+@keyframes draw-path {
+  from {
+    stroke-dashoffset: 5000;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Concept node entrance */
+@keyframes node-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ─── React Flow Dark-Mode Overrides ────────────────────────────────────────── */
+
+/* Canvas background */
+.react-flow__renderer {
+  background: transparent;
+}
+
+/* Edge lines */
+.react-flow__edge-path {
+  stroke: hsl(var(--border));
+  stroke-width: 1.5;
+}
+
+/* Animated "drawing" edge class */
+.edge-animated {
+  stroke-dasharray: 5000;
+  animation: draw-path 0.75s ease-out forwards;
+}
+
+/* MiniMap */
+.react-flow__minimap {
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 0.75rem !important;
+}
+.react-flow__minimap-mask {
+  fill: hsl(var(--background) / 0.7) !important;
+}
+
+/* Controls */
+.react-flow__controls {
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+.react-flow__controls-button {
+  background: transparent !important;
+  border: none !important;
+  color: hsl(var(--muted-foreground)) !important;
+  fill: hsl(var(--muted-foreground)) !important;
+}
+.react-flow__controls-button:hover {
+  background: hsl(var(--muted) / 0.5) !important;
+  color: hsl(var(--foreground)) !important;
+  fill: hsl(var(--foreground)) !important;
+}
+
+/* Panel chrome */
+.react-flow__panel {
+  font-family: var(--font-sans);
+}
+
+/* ─── Utility Overrides ─────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Hide Next.js dev overlay in screenshot mode */
+  .__next-build-watcher,
+  #__next-build-watcher {
+    display: none !important;
+  }
+
+  /* Transition helpers */
+  .transition-gpu {
+    will-change: transform, opacity;
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* Prevent layout shift for Three.js canvas containers */
+  .canvas-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Z-index scale */
+  .z-canvas   { z-index: 0;   }
+  .z-content  { z-index: 10;  }
+  .z-overlay  { z-index: 20;  }
+  .z-modal    { z-index: 50;  }
+  .z-toast    { z-index: 100; }
+  .z-tooltip  { z-index: 200; }
+}
+
+/* ─── Micro-interactions ─────────────────────────────────────────────────────── */
+
+/* Universal button press — scale(0.97) on mousedown */
+button:not(:disabled),
+[role="button"]:not(:disabled) {
+  transition-property: transform, box-shadow, background-color, border-color, color, opacity;
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition-duration: 150ms;
+}
+
+button:not(:disabled):active,
+[role="button"]:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+/* Input / textarea focus glow — purple halo */
+input:not(:disabled):focus,
+textarea:not(:disabled):focus {
+  outline: none;
+  box-shadow:
+    0 0 0 2px hsl(var(--ring) / 0.45),
+    0 0 18px rgba(124, 0, 255, 0.18),
+    0 0 40px rgba(124, 0, 255, 0.06);
+  transition: box-shadow 0.25s ease;
+}
+
+/* ─── Concept pill shimmer ───────────────────────────────────────────────────── */
+
+@keyframes pill-shimmer {
+  0%   { background-position:  200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* Apply this class to concept pills */
+.pill-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.pill-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent       0%,
+    transparent       38%,
+    rgba(255,255,255,0.10) 48%,
+    rgba(255,255,255,0.14) 50%,
+    rgba(255,255,255,0.10) 52%,
+    transparent       62%,
+    transparent       100%
+  );
+  background-size: 250% 100%;
+  background-position: 200% center;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.pill-shimmer:hover::after {
+  opacity: 1;
+  animation: pill-shimmer 0.6s ease-out forwards;
+}
+
+/* ─── Left panel — concept item slide-in ────────────────────────────────────── */
+
+@keyframes concept-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.concept-item-enter {
+  animation: concept-slide-in 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Stagger helper — set via style={{ animationDelay }} inline */
+
+/* ─── Custom thin scrollbar ──────────────────────────────────────────────────── */
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+.thin-scrollbar::-webkit-scrollbar        { width: 4px; }
+.thin-scrollbar::-webkit-scrollbar-track  { background: transparent; }
+.thin-scrollbar::-webkit-scrollbar-thumb  {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.4);
+}
+
+/* ─── Mobile bottom-sheet animation ─────────────────────────────────────────── */
+
+@keyframes sheet-slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0);    }
+}
+
+.sheet-enter {
+  animation: sheet-slide-up 0.38s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.sheet-exit {
+  animation: sheet-slide-up 0.3s cubic-bezier(0.32, 0.72, 0, 1) reverse forwards;
+}
+
